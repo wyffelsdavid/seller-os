@@ -24,3 +24,11 @@ input[type=date] { min-height: 38px; }
   .dark * { color: black !important; }
   @page { margin: 14mm; }
 }
+
+/* Mobiel: geen zoom, alles past op het scherm */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; }
+html, body { overflow-x: hidden; max-width: 100%; }
+@media (max-width: 1023px) {
+  /* iOS zoomt automatisch in op invoervelden kleiner dan 16px */
+  input, select, textarea { font-size: 16px !important; }
+}
