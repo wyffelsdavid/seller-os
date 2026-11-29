@@ -42,6 +42,22 @@ Technische details:
 - `vite.config.ts` gebruikt `base: './'` (relatieve paden), zodat de app werkt ongeacht de naam van je repository.
 - De app gebruikt **hash-routing** (`#/dashboard`), dus er is geen 404-omleiding nodig op GitHub Pages.
 
+## Mobiele web-app: installeren op het beginscherm
+
+SELLER OS is bedoeld als **mobiele web-app**. Open het adres op je smartphone en zet de app op je beginscherm:
+
+- **iPhone (Safari):** deelicoon (of ••• › Deel) › **Zet op beginscherm** › Voeg toe.
+- **Android (Chrome):** menu › **App installeren** / Toevoegen aan startscherm.
+
+Waarom: een app op het beginscherm heeft op iOS een **eigen, afgeschermde opslag**. Browsergeschiedenis en websitedata wissen in Safari raakt die normaal niet, en de 7-dagenregel van Safari (automatisch wissen van websitedata) geldt niet voor beginscherm-apps. In een gewone browser kunnen je gegevens wel verdwijnen door "Wis geschiedenis en websitedata", privévensters, opruim-apps of 7 dagen niet gebruiken.
+
+Let op:
+- Het **app-icoon verwijderen** verwijdert ook de gegevens van de app.
+- Gegevens in Safari en in de beginscherm-app zijn **gescheiden**. Begonnen in Safari? Maak daar een JSON-back-up en zet die terug in de geïnstalleerde app.
+- Gegevens gaan **niet automatisch mee** naar een nieuwe telefoon: gebruik JSON-back-ups (bv. in iCloud Drive).
+
+De app toont in de browser automatisch een waarschuwing met installatie-instructies (onboarding, banner en Instellingen › Installatie & opslag). `public/manifest.webmanifest` en de iconen zorgen dat de app schermvullend opent.
+
 ## Gegevensopslag
 
 - Alle gegevens worden automatisch opgeslagen in **IndexedDB** van je browser (sleutel `seller-os:data:v1`). Elke wijziging wordt binnen ±0,25 s bewaard; het opslagicoon onderaan de zijbalk toont de status.

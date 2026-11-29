@@ -11,6 +11,7 @@ import { toCsv } from '../lib/csv';
 import { lineCalc, expenseCalc, batchCalc } from '../engine/core';
 import { categoryLabel } from '../lib/defaults';
 import { cashLedger } from '../engine/finance';
+import { InstallSteps, StorageExplainer, useInstallState } from '../components/Install';
 
 export const VAT_REGIMES: { v: VatRegime; l: string; d: string }[] = [
   { v: 'normal', l: 'Btw-plichtig (normale regeling)', d: 'Je rekent btw aan op verkopen en mag btw op aankopen aftrekken.' },
@@ -149,8 +150,10 @@ export default function SettingsPage() {
         </div>
       </Card>
 
+      <InstallCard />
+
       <Card>
-        <SectionTitle title="Gegevens & back-ups" subtitle="Alles wordt enkel lokaal in deze browser bewaard (IndexedDB). Er is geen server." />
+        <SectionTitle title="Gegevens & back-ups" subtitle="Alles wordt enkel lokaal op dit toestel bewaard (IndexedDB). Er is geen server." />
         <div className="grid md:grid-cols-2 gap-4">
           <div className="space-y-3">
             <div className="flex flex-wrap gap-2">
@@ -207,5 +210,18 @@ export default function SettingsPage() {
       </Card>
       <p className="text-[11px] text-ink-400 text-center pb-4">SELLER OS · lokale web-app · geen bol.com-API-koppeling · geen fiscaal of financieel advies</p>
     </div>
+  );
+}
+
+function InstallCard() {
+  const { standalone, platform } = useInstallState();
+  return (
+    <Card>
+      <SectionTitle title="Installatie & opslag" subtitle="SELLER OS is een mobiele web-app" right={standalone ? <Badge tone="pos">Geïnstalleerd op beginscherm</Badge> : <Badge tone="warn">Draait in de browser</Badge>} />
+      <div className="grid md:grid-cols-2 gap-6">
+        <StorageExplainer />
+        {!standalone && <div><div className="text-sm font-medium mb-3">Installeren</div><InstallSteps platform={platform} /></div>}
+      </div>
+    </Card>
   );
 }

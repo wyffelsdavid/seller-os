@@ -7,6 +7,7 @@ import type { Settings, VatRegime, Valuation } from '../lib/types';
 import { newCashTx } from '../lib/defaults';
 import { buildDemo } from '../lib/demo';
 import { todayISO } from '../lib/util';
+import { OnboardingInstallNotice } from '../components/Install';
 
 export default function Onboarding() {
   const { data, replaceAll } = useStore();
@@ -51,10 +52,11 @@ export default function Onboarding() {
           {step === 0 && (
             <div className="space-y-4">
               <h1 className="text-3xl font-semibold tracking-tight">Je financiële cockpit voor bol.com.</h1>
-              <p className="text-ink-500">Voorraad, verkopen, kosten, advertenties, cash en herinvesteringsadvies — op basis van correcte cijfers. Alles draait lokaal in je browser; er is geen server en geen abonnement.</p>
+              <p className="text-ink-500">Voorraad, verkopen, kosten, advertenties, cash en herinvesteringsadvies — op basis van correcte cijfers. Een mobiele web-app: alles wordt lokaal op je toestel bewaard, zonder server, account of abonnement.</p>
               <ul className="text-sm space-y-1.5">
                 {['Omzet ≠ winst, btw ≠ omzet, voorraad ≠ kost', 'Elke berekening is klikbaar en controleerbaar', 'Werkelijke, geschatte en geprojecteerde cijfers apart aangeduid'].map((t) => <li key={t} className="flex gap-2"><Check size={16} className="text-pos mt-0.5" />{t}</li>)}
               </ul>
+              <OnboardingInstallNotice />
               <label className="inline-flex items-center gap-1.5 text-sm text-accent cursor-pointer"><Upload size={14} />Of zet een bestaande back-up terug<input type="file" accept=".json" className="hidden" onChange={(e) => e.target.files?.[0] && restore(e.target.files[0])} /></label>
             </div>
           )}

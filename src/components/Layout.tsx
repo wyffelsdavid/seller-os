@@ -5,6 +5,7 @@ import { navigate } from '../lib/router';
 import { Button, Modal, cx } from './ui';
 import { OrderForm, PurchaseForm, ExpenseForm } from './forms';
 import { daysBetween, todayISO } from '../lib/util';
+import { BrowserModeBanner } from './Install';
 
 export const NAV = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -122,6 +123,7 @@ export function Layout({ route, children }: { route: string; children: ReactNode
         </header>
 
         <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 lg:pb-12">
+          <BrowserModeBanner />
           {storageError && <div className="mb-4 rounded-2xl bg-neg-100 text-neg px-4 py-3 text-sm">{storageError}</div>}
           {s.vatRegime === null && s.onboarded && (
             <div className="mb-4 rounded-2xl bg-warn-100 dark:bg-warn/10 px-4 py-3 text-sm flex flex-wrap justify-between gap-2">
@@ -131,7 +133,7 @@ export function Layout({ route, children }: { route: string; children: ReactNode
           )}
           {backupDue && !hideBackup && (
             <div className="mb-4 rounded-2xl bg-white dark:bg-ink-900 border border-warn/30 px-4 py-3 text-sm flex flex-wrap items-center justify-between gap-2 no-print">
-              <span>Je gegevens staan enkel in deze browser. {s.lastBackupAt ? `Laatste back-up: ${s.lastBackupAt.slice(0, 10)}.` : 'Je hebt nog geen back-up gemaakt.'}</span>
+              <span>Je gegevens staan enkel op dit toestel. {s.lastBackupAt ? `Laatste back-up: ${s.lastBackupAt.slice(0, 10)}.` : 'Je hebt nog geen back-up gemaakt.'}</span>
               <span className="flex gap-2 items-center">
                 <a href="#/instellingen" className="text-accent font-medium">Back-up maken ›</a>
                 <button onClick={() => setHideBackup(true)} className="p-1 rounded-full hover:bg-ink-100 dark:hover:bg-ink-800"><X size={14} /></button>
